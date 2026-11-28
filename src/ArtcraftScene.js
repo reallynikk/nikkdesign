@@ -11,7 +11,7 @@ const wrap = x => (x%1+1)%1;
 
 // Reconstructed from ArtCraft's published galaxy layout/motion/pointer tunables.
 // Original shaders are kept separately; source measurements live in qa/artcraft-reverse.
-export function createArtcraftScene(host, onReady, onError, { cover = null, includeVideos = false } = {}) {
+export function createArtcraftScene(host, onReady, onError, { cover = null, includeVideos = false, images = galleryImages } = {}) {
   let renderer;
   try { renderer = new THREE.WebGLRenderer({alpha:true,antialias:true,powerPreference:'high-performance'}); }
   catch { onError(); return () => {}; }
@@ -32,11 +32,11 @@ export function createArtcraftScene(host, onReady, onError, { cover = null, incl
   const textureCache = new Map();
   // Spread unique previews through the gallery; both scenes share their decoders.
   const media = includeVideos ? videoWorks.flatMap((work, index) => {
-    const start = Math.floor(index * galleryImages.length / videoWorks.length);
-    const end = Math.floor((index + 1) * galleryImages.length / videoWorks.length);
+    const start = Math.floor(index * images.length / videoWorks.length);
+    const end = Math.floor((index + 1) * images.length / videoWorks.length);
     const split = Math.min(start + 2, end);
-    return [...galleryImages.slice(start, split), work.file, ...galleryImages.slice(split, end)];
-  }) : galleryImages;
+    return [...images.slice(start, split), work.file, ...images.slice(split, end)];
+  }) : images;
   const videoEntries = [];
   const textures=media.map(name=>{
     if (textureCache.has(name)) return textureCache.get(name);
