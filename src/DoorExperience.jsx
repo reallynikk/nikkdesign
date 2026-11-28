@@ -12,7 +12,7 @@ import './Journey.css';
 import './PortfolioTheme.css';
 import './ArtcraftHome.css';
 
-const homeGalleryImages = galleryImages.filter(name => name !== 'bag-front.jpg' && name !== 'curators-shirts.svg');
+const homeGalleryImages = galleryImages.filter(name => name !== 'curators-shirts.svg');
 
 export function CrystalExperience({ entered, onReady }) {
   const track = useRef(null), host = useRef(null), about = useRef(null), projects = useRef(null);

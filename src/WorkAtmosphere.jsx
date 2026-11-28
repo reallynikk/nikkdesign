@@ -2,12 +2,10 @@ import { useEffect, useRef } from 'react';
 import './WorkAtmosphere.css';
 
 export const artwork = [
-  { name: 'Хор Первых', image: '/assets/preview-0.webp' },
-  { name: 'Открытки', image: '/assets/preview-1.webp' },
-  { name: 'Театральный комплекс', image: '/assets/preview-2.webp' },
-  { name: 'Графический дизайн', image: '/assets/preview-3.webp' },
-  { name: 'Движение Первых', image: '/assets/preview-4.webp' },
-  { name: 'Награда Движения Первых', image: '/assets/preview-4.webp' },
+  { name: 'Хор Первых', image: '/assets/preview-0.webp', slot: 0 },
+  { name: 'Открытки', image: '/assets/preview-1.webp', slot: 1 },
+  { name: 'Движение Первых', image: '/assets/preview-4.webp', slot: 4 },
+  { name: 'Награда Движения Первых', image: '/assets/preview-4.webp', slot: 5 },
 ];
 
 const processPhrases = [
@@ -138,7 +136,7 @@ export function WorkAtmosphere({ entered }) {
   }, [entered]);
 
   return <div ref={host} className="work-atmosphere work-atmosphere--pulse" aria-hidden="true">
-    {artwork.map((work, index) => <div className={`floating-work floating-work--${index}`} key={work.name}>
+    {artwork.map(work => <div className={`floating-work floating-work--${work.slot}`} key={work.name}>
       <div className="floating-work-window"><img src={work.image} alt="" draggable="false" decoding="async" /></div>
     </div>)}
     <div className="process-notes">
