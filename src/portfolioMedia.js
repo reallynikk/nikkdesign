@@ -1,6 +1,8 @@
 // One decoded image / video per source, shared by all cards and preparation.
 export const galleryImages = ['preview-0.webp', 'curators-shirts.svg', 'card-front.jpg', 'preview-2.webp', 'sticker-one.jpg', 'preview-4.webp', 'bag-front.jpg', 'preview-1.webp', 'sticker-two.jpg', 'preview-3.webp', 'stickers-front.jpg', 'card-back.jpg'];
 export const videoWorks = [
+  { file: 'curator-shirt.mp4', title: 'Футболка куратора' },
+  { file: 'pervye-bag.mp4', title: 'Пакет «Движения Первых»' },
   { file: 'sticker.mp4', title: 'Наклейка' },
   { file: 'curators-ispu.mp4', title: 'Кураторы ИГЭУ' },
   { file: 'power-q.mp4', title: 'PowerQ' },
