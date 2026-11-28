@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { createArtcraftScene } from './ArtcraftScene';
+import { galleryImages } from './portfolioMedia';
 import { GlassNavigation } from './GlassNavigation';
 import { ButtonIcon } from './ButtonIcon';
 import { PortraitPhoto } from './PortraitPhoto';
@@ -10,6 +11,8 @@ import { WorkAtmosphere, DevelopmentTape } from './WorkAtmosphere';
 import './Journey.css';
 import './PortfolioTheme.css';
 import './ArtcraftHome.css';
+
+const homeGalleryImages = galleryImages.filter(name => name !== 'bag-front.jpg' && name !== 'curators-shirts.svg');
 
 export function CrystalExperience({ entered, onReady }) {
   const track = useRef(null), host = useRef(null), about = useRef(null), projects = useRef(null);
@@ -25,7 +28,7 @@ export function CrystalExperience({ entered, onReady }) {
   useEffect(() => createArtcraftScene(host.current, () => onReady('home'), () => {
     setFailed(true);
     onReady('home');
-  }, { cover: about.current, includeVideos: true }), [onReady]);
+  }, { cover: about.current, includeVideos: true, images: homeGalleryImages }), [onReady]);
 
   useEffect(() => {
     const root = track.current;
