@@ -1,10 +1,30 @@
 // One decoded image / video per source, shared by all cards and preparation.
-export const galleryImages = ['preview-0.webp', 'curators-shirts.svg', 'card-front.jpg', 'sticker-one.jpg', 'preview-4.webp', 'preview-1.webp', 'sticker-two.jpg', 'stickers-front.jpg', 'card-back.jpg'];
+export const galleryImages = [
+  'cases/dp-bag-hero.webp',
+  'curators-shirts.svg',
+  'cases/premiya-award.webp',
+  'spiral/hor-stickers.webp',
+  'spiral/dp-wheel-wide.webp',
+  'cases/curators-notebook.webp',
+  'cases/premiya-smm-cover.webp',
+  'spiral/values-card.webp',
+  'spiral/dp-station-wide.webp',
+  'cases/curators-banner.webp',
+  'spiral/vest-purple.webp',
+  'cases/premiya-print-set.webp',
+  'cases/dp-pres-cover.webp',
+  'cases/curators-clipboard.webp',
+  'cases/dp-pres-divider.webp',
+  'cases/curators-nabor-1.webp',
+  'cases/dp-bag-pair.webp',
+];
 export const videoWorks = [
   { file: 'curator-shirt.mp4', title: 'Футболка куратора' },
   { file: 'pervye-bag.mp4', title: 'Пакет «Движения Первых»' },
   { file: 'sticker.mp4', title: 'Наклейка' },
   { file: 'curators-ispu.mp4', title: 'Кураторы ИГЭУ' },
+  { file: 'vest.mp4', title: 'Жилетка' },
+  { file: 'shirt-2025.mp4', title: 'Футболка 2025' },
   { file: 'power-q.mp4', title: 'PowerQ' },
 ];
 
@@ -81,8 +101,8 @@ async function loadVideo(work, report) {
 export function preparePortfolioMedia(onProgress) {
   if (onProgress) { listeners.add(onProgress); onProgress(progress); }
   if (!preparation) {
-    const names = [...new Set([...galleryImages, 'about-photo.webp', 'logo.svg', 'logo-mark.svg', 'logo-white.svg',
-      'icons/user-round.svg', 'icons/layout-grid.svg', 'icons/message-circle.svg', 'icons/send.svg'])];
+    const names = [...new Set([...galleryImages, 'award-studio.webp', 'about-photo.webp', 'logo.svg', 'logo-mark.svg', 'logo-white.svg',
+      'icons/user-round.svg', 'icons/layout-grid.svg', 'icons/message-circle.svg', 'icons/send.svg', 'icons/mail.svg'])];
     const amounts = Array(names.length + videoWorks.length + 1).fill(0);
     const report = (index, value) => {
       amounts[index] = value;

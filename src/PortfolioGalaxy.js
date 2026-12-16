@@ -1,6 +1,16 @@
 import * as THREE from 'three';
 
-const images = ['preview-0.webp', 'card-front.jpg', 'sticker-one.jpg', 'preview-4.webp', 'preview-1.webp', 'sticker-two.jpg', 'stickers-front.jpg', 'preview-4.webp', 'card-back.jpg'];
+const images = [
+  'cases/dp-bag-hero.webp',
+  'curators-shirts.svg',
+  'cases/premiya-award.webp',
+  'spiral/hor-stickers.webp',
+  'cases/dp-diary-blue-front.webp',
+  'cases/curators-notebook.webp',
+  'cases/premiya-smm-cover.webp',
+  'spiral/values-card.webp',
+  'cases/dp-diary-red-back.webp',
+];
 const tau = Math.PI * 2;
 const clamp = x => Math.max(0, Math.min(1, x));
 const smooth = x => { const t = clamp(x); return t * t * (3 - 2 * t); };

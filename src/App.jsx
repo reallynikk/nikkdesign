@@ -1,7 +1,6 @@
 import { memo, useCallback, useEffect, useRef, useState } from 'react';
 import { CrystalExperience } from './DoorExperience';
 import { preparePortfolioMedia } from './portfolioMedia';
-import { TechnicalCursor } from './TechnicalCursor';
 
 const Portfolio = memo(CrystalExperience);
 
@@ -46,7 +45,6 @@ export function App() {
   }, [entered]);
 
   return <>
-    <TechnicalCursor />
     <div className={`loader ${entered ? 'loader--done' : ''}`} aria-hidden={entered}>
       <div className="loader-centre">
         <img src="/assets/logo-white.svg" className="loader-logo" alt="nikk" />

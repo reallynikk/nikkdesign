@@ -32,7 +32,7 @@ function browser(t, { failVideo = false } = {}) {
     },
     fetch: async url => {
       requests.push(url);
-      if (failVideo && url.includes('power-q')) return new Response('', { status: 503 });
+      if (failVideo && url.includes('pervye-bag')) return new Response('', { status: 503 });
       return new Response(new ReadableStream({
         async start(controller) {
           controller.enqueue(new Uint8Array([1, 2]));
@@ -75,8 +75,8 @@ test('preparation waits for complete video downloads, image decode and fonts; sh
   assert.equal(updates.at(-1), 1);
   assert(updates.every((value, index) => index === 0 || value >= updates[index - 1]));
   assert.equal(env.players.length, media.videoWorks.length, 'repeated cards share one decoder per video');
-  assert.equal(media.getPortfolioVideo('power-q.mp4'), media.getPortfolioVideo('power-q.mp4'));
-  assert.equal(env.decoded.filter(url => url.includes('preview-4.webp')).length, 1);
+  assert.equal(media.getPortfolioVideo('pervye-bag.mp4'), media.getPortfolioVideo('pervye-bag.mp4'));
+  assert.equal(env.decoded.filter(url => url.includes('premiya-award.webp')).length, 1);
 });
 
 test('a missing video rejects preparation instead of announcing completion', async t => {
@@ -85,7 +85,7 @@ test('a missing video rejects preparation instead of announcing completion', asy
   const updates = [];
   const preparation = media.preparePortfolioMedia(value => updates.push(value));
   env.stream.resolve(); env.portrait.resolve(); env.font.resolve();
-  await assert.rejects(preparation, /Video unavailable: power-q.mp4/);
+  await assert.rejects(preparation, /Video unavailable: pervye-bag.mp4/);
   await tick();
   assert(updates.every(value => value < 1));
 });

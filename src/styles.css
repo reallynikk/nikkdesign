@@ -704,46 +704,6 @@ p {
     }
 }
 
-/* Quiet pointer: direct tracking, a small dot and restrained hover feedback. */
-.quiet-cursor {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 0;
-    height: 0;
-    z-index: 10000;
-    pointer-events: none;
-    opacity: 0;
-    color: #fff;
-    mix-blend-mode: difference;
-    transition: opacity 140ms var(--ease-out);
-}
-.quiet-cursor[data-visible="true"] { opacity: 1; }
-.quiet-cursor__dot {
-    position: absolute;
-    left: -4px;
-    top: -4px;
-    width: 8px;
-    height: 8px;
-    border: 1px solid currentColor;
-    border-radius: 50%;
-    background: currentColor;
-    transition: transform 160ms var(--ease-out), background-color 160ms ease;
-}
-.quiet-cursor[data-state="interactive"] .quiet-cursor__dot,
-.quiet-cursor[data-state="drag"] .quiet-cursor__dot { transform: scale(2.5); background: transparent; }
-.quiet-cursor[data-pressed="true"] .quiet-cursor__dot { transform: scale(.75); }
-@media (hover: hover) and (pointer: fine) {
-    html[data-quiet-cursor="true"] body,
-    html[data-quiet-cursor="true"] body * { cursor: none !important; }
-    html[data-quiet-cursor="true"] dialog,
-    html[data-quiet-cursor="true"] dialog * { cursor: default !important; }
-    html[data-quiet-cursor="true"] dialog a,
-    html[data-quiet-cursor="true"] dialog button { cursor: pointer !important; }
-}
-@media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
-    .quiet-cursor { display: none; }
-}
 
 @media(prefers-reduced-motion:reduce) {
 

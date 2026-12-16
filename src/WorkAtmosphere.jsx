@@ -2,10 +2,10 @@ import { useEffect, useRef } from 'react';
 import './WorkAtmosphere.css';
 
 export const artwork = [
-  { name: 'Хор Первых', image: '/assets/preview-0.webp', slot: 0 },
-  { name: 'Открытки', image: '/assets/preview-1.webp', slot: 1 },
-  { name: 'Движение Первых', image: '/assets/preview-4.webp', slot: 4 },
-  { name: 'Награда Движения Первых', image: '/assets/preview-4.webp', slot: 5 },
+  { name: 'Движение Первых', image: '/assets/cases/dp-bag-hero.webp', slot: 0 },
+  { name: 'Кураторы ИГЭУ', image: '/assets/curators-shirts.svg', slot: 1 },
+  { name: 'Премия Первых', image: '/assets/cases/premiya-award.webp', slot: 4 },
+  { name: 'Награда Движения Первых', image: '/assets/cases/premiya-award.webp', slot: 5 },
 ];
 
 const processPhrases = [

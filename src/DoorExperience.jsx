@@ -1,18 +1,15 @@
 import { useEffect, useRef, useState } from 'react';
 import { createArtcraftScene } from './ArtcraftScene';
-import { galleryImages } from './portfolioMedia';
 import { GlassNavigation } from './GlassNavigation';
 import { ButtonIcon } from './ButtonIcon';
 import { PortraitPhoto } from './PortraitPhoto';
 import { useAboutEntrance } from './useAboutEntrance';
 import { AboutLogo } from './AboutLogo';
-import { WorkAtmosphere, DevelopmentTape } from './WorkAtmosphere';
+import { Projects } from './Projects.jsx';
 
 import './Journey.css';
 import './PortfolioTheme.css';
 import './ArtcraftHome.css';
-
-const homeGalleryImages = galleryImages.filter(name => name !== 'curators-shirts.svg');
 
 export function CrystalExperience({ entered, onReady }) {
   const track = useRef(null), host = useRef(null), about = useRef(null), projects = useRef(null);
@@ -28,7 +25,7 @@ export function CrystalExperience({ entered, onReady }) {
   useEffect(() => createArtcraftScene(host.current, () => onReady('home'), () => {
     setFailed(true);
     onReady('home');
-  }, { cover: about.current, includeVideos: true, images: homeGalleryImages }), [onReady]);
+  }, { cover: about.current, includeVideos: true }), [onReady]);
 
   useEffect(() => {
     const root = track.current;
@@ -40,6 +37,8 @@ export function CrystalExperience({ entered, onReady }) {
     const contactContent = contacts.current.querySelector('.contact-content');
     const setStyle = (node, property, value) => { if (node.style[property] !== value) node.style[property] = value; };
     let frame = 0;
+    const clamp = value => Math.max(0, Math.min(1, value));
+    const smooth = value => { const t = clamp(value); return t * t * (3 - 2 * t); };
     const update = () => {
       frame = 0;
       const aboutRect = about.current.getBoundingClientRect();
@@ -61,8 +60,6 @@ export function CrystalExperience({ entered, onReady }) {
       // About slides UP to uncover Works: the reverse of covering Home.
       // Native scroll retraces the same composition in either direction.
       const viewport = innerHeight;
-      const clamp = value => Math.max(0, Math.min(1, value));
-      const smooth = value => { const t = clamp(value); return t * t * (3 - 2 * t); };
       const handoff = clamp(1 - aboutRect.bottom / viewport);
       const reveal = smooth(handoff);
       setStyle(worksSurface, 'transform', reduced.matches ? 'none' : `scale(${.92 + reveal * .08})`);
@@ -139,10 +136,10 @@ export function CrystalExperience({ entered, onReady }) {
     const target = destination === 'home' ? track.current : destination === 'works' ? projects.current : destination === 'contact' ? contacts.current : about.current;
     const instant = event?.detail === 0 || matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (destination === 'about' && instant) about.current.dispatchEvent(new CustomEvent('about-reveal-instant'));
-    if (destination === 'works') {
-      const overlap = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : innerHeight;
-      scrollTo({ top: scrollY + target.getBoundingClientRect().top + overlap, behavior: instant ? 'instant' : 'smooth' });
-    } else target.scrollIntoView({ behavior: instant ? 'instant' : 'smooth', block: 'start' });
+    if (destination !== 'works' && location.hash === '#works') {
+      history.replaceState(history.state, '', location.pathname + location.search);
+    }
+    target.scrollIntoView({ behavior: instant ? 'instant' : 'smooth', block: 'start' });
     target.focus({ preventScroll: true });
   }
 
@@ -154,7 +151,7 @@ export function CrystalExperience({ entered, onReady }) {
       <div className="artcraft-hero-content">
         <div className="artcraft-hero-stack">
           <div className="artcraft-hero-scrim" aria-hidden="true" />
-          <div className="artcraft-wordmark"><img src="/assets/logo.svg" alt="nikk — Никита Иванов" /></div>
+          <div className="artcraft-wordmark"><img src="/assets/logo.svg" alt="nikk — Никита Иванов" fetchPriority="high" /></div>
           <h1>Графический дизайнер</h1>
           <div className="artcraft-hero-actions"><button className="artcraft-cta artcraft-cta-primary" onClick={event => navigate('works', event)}><ButtonIcon name="layout-grid" />Смотреть работы</button><a className="artcraft-cta artcraft-cta-secondary" href="https://t.me/reallynikk" target="_blank" rel="noreferrer"><ButtonIcon name="message-circle" />Обсудить проект</a></div>
         </div>
@@ -179,13 +176,8 @@ export function CrystalExperience({ entered, onReady }) {
       <div className="about-next-wrap" data-about-reveal><button className="artcraft-cta about-depth about-works-glass" onClick={event => navigate('works', event)}><ButtonIcon name="layout-grid" />Смотреть работы</button></div>
     </section>
 
-    <section id="works" ref={projects} tabIndex={-1} className="projects-section development-section is-visible" aria-label="Раздел в активной разработке">
-      <div className="works-stage">
-        <div className="works-surface">
-          <WorkAtmosphere entered={entered} />
-          <DevelopmentTape />
-        </div>
-      </div>
+    <section id="works" ref={projects} tabIndex={-1} className="works-section" aria-labelledby="works-title">
+      <Projects entered={entered} section={projects} />
     </section>
     <section id="contact" ref={contacts} tabIndex={-1} className="contact-section" aria-labelledby="contact-title">
       <div ref={contactHost} className="contact-galaxy" aria-hidden="true" />
@@ -193,6 +185,10 @@ export function CrystalExperience({ entered, onReady }) {
         <h2 id="contact-title"><span className="contact-title-line"><ButtonIcon name="message-circle" />Есть идея?</span><br /><span>Давайте обсудим.</span></h2>
         <a className="contact-link" href="https://t.me/reallynikk" target="_blank" rel="noreferrer">
           <span className="contact-link-copy"><span className="contact-link-label">Написать в Телеграм</span><span className="contact-handle">@reallynikk</span></span>
+          <span className="contact-link-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a className="contact-link" href="mailto:nikkdesign@yandex.ru">
+          <span className="contact-link-copy"><span className="contact-link-label">Написать на почту</span><span className="contact-handle">nikkdesign@yandex.ru</span></span>
           <span className="contact-link-arrow" aria-hidden="true">↗</span>
         </a>
         <a className="contact-link" href="https://vk.ru/reallynikk" target="_blank" rel="noreferrer">
